@@ -34,7 +34,7 @@ const verifyRefreshToken = async (email, refreshToken) => {
     return { valid: true }
 }
 
-const deleteRefreshToken = (email) => {
+const deleteRefreshToken = async(email) => {
     await redisClient.del(refreshKey(email))
 }
 

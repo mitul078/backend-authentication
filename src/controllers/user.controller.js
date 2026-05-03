@@ -1,9 +1,10 @@
 const User = require("../models/user.model")
 const Otp = require("../models/otp.model")
-const { error , success } = require("../utils/responseHandler")
+const { error, success } = require("../utils/responseHandler")
 const { generateOtp, generateOtpHtml } = require("../utils/otpHandler")
 const crypto = require("crypto")
-const sendEmail = require("../services/email.service")
+const sendEmail = require("../utils/email")
+
 
 
 exports.signup = async (req, res) => {
@@ -65,7 +66,7 @@ exports.verify_email = async (req, res) => {
 
         const user = await User.findByIdAndUpdate(otpDoc.userId, {
             isVerified: true
-        })
+        }, { new: true })
 
         await Otp.deleteMany({
             email
